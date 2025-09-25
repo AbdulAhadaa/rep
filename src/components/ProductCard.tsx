@@ -21,10 +21,13 @@ const ProductCard = ({ product, onBuyNow, isCheckoutLoading }: ProductCardProps)
   const variant = product.variants.edges[0]?.node;
 
   const formatPrice = (amount: string, currency: string) => {
-    return new Intl.NumberFormat('en-US', {
+    const price = parseFloat(amount);
+    const priceInCOP = currency === 'USD' ? price * 4000 : price;
+    return new Intl.NumberFormat('es-CO', {
       style: 'currency',
-      currency: 'USD',
-    }).format(parseFloat(amount));
+      currency: 'COP',
+      minimumFractionDigits: 0,
+    }).format(priceInCOP);
   };
 
   const handleAddToCart = () => {
@@ -32,7 +35,7 @@ const ProductCard = ({ product, onBuyNow, isCheckoutLoading }: ProductCardProps)
       id: product.id,
       title: product.title,
       price: variant?.price.amount || '0',
-      currency: variant?.price.currencyCode || 'COP',
+      currency: 'COP',
       image: product.featuredImage?.url,
       quantity: 1
     });

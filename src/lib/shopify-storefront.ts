@@ -248,9 +248,11 @@ export async function getRecommendedProducts(productId: string, intent: 'RELATED
 
 export function formatPrice(amount: string, currencyCode: string = 'USD'): string {
   const price = parseFloat(amount);
+  const priceInCOP = currencyCode === 'USD' ? price * 4000 : price;
   
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('es-CO', {
     style: 'currency',
-    currency: 'USD',
-  }).format(price);
+    currency: 'COP',
+    minimumFractionDigits: 0,
+  }).format(priceInCOP);
 }

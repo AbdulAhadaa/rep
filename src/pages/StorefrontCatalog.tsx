@@ -94,7 +94,7 @@ export default function StorefrontCatalog() {
             name: product.title,
             brand: product.vendor,
             category: mapShopifyCategory(product.productType, product.tags),
-            price: parseFloat(product.variants.edges[0]?.node.price.amount || '0'),
+            price: parseFloat(product.variants.edges[0]?.node.price.amount || '0') * (product.variants.edges[0]?.node.price.currencyCode === 'USD' ? 4000 : 1),
             image: product.featuredImage?.url,
             description: product.description,
             tags: product.tags,

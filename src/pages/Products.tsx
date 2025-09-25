@@ -117,11 +117,13 @@ const Products = () => {
   };
 
   const formatPrice = (amount: string, currency: string) => {
+    const price = parseFloat(amount);
+    const priceInCOP = currency === 'USD' ? price * 4000 : price;
     return new Intl.NumberFormat('es-CO', {
       style: 'currency',
-      currency: currency === 'USD' ? 'COP' : currency,
+      currency: 'COP',
       minimumFractionDigits: 0,
-    }).format(parseFloat(amount) * (currency === 'USD' ? 4000 : 1));
+    }).format(priceInCOP);
   };
 
   if (loading) {

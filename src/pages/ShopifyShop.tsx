@@ -62,7 +62,7 @@ const ShopifyShop = () => {
               node: {
                 id: 'gid://shopify/ProductVariant/1',
                 title: 'Default',
-                price: { amount: '20.99', currencyCode: 'USD' },
+                price: { amount: '83960', currencyCode: 'COP' },
                 availableForSale: true
               }
             }]
@@ -82,7 +82,7 @@ const ShopifyShop = () => {
               node: {
                 id: 'gid://shopify/ProductVariant/2',
                 title: 'Default',
-                price: { amount: '28.75', currencyCode: 'USD' },
+                price: { amount: '115000', currencyCode: 'COP' },
                 availableForSale: true
               }
             }]

@@ -35,11 +35,12 @@ export const InventoryProductCard = ({ product }: InventoryProductCardProps) => 
   const { toast } = useToast();
 
   const formatPrice = (price: number) => {
+    const priceInCOP = price * 4000;
     return new Intl.NumberFormat('es-CO', {
       style: 'currency',
       currency: 'COP',
       minimumFractionDigits: 0,
-    }).format(price);
+    }).format(priceInCOP);
   };
 
   const handleAddToCart = () => {

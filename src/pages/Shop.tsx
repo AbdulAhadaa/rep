@@ -274,7 +274,7 @@ const Shop = () => {
     if (filters.minPrice || filters.maxPrice) {
       filtered = filtered.filter(product => {
         const price = parseFloat(product.variants.edges[0]?.node.price.amount || '0');
-        const priceInCOP = price * (product.variants.edges[0]?.node.price.currencyCode === 'USD' ? 4000 : 1);
+        const priceInCOP = product.variants.edges[0]?.node.price.currencyCode === 'USD' ? price * 4000 : price;
         
         if (filters.minPrice && priceInCOP < filters.minPrice) return false;
         if (filters.maxPrice && priceInCOP > filters.maxPrice) return false;
